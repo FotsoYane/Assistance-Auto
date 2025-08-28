@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assist-Auto - Tableau de Bord</title>
+  <link rel="stylesheet" href="Assist-auto-dashboard-automobiliste.css">
+</head>
+<body>
+
+  <!-- Barre de titre -->
+  <header>
+    <a class="logo" href="Code-Assist-Auto.html"><h1>🚗 Assist-Auto</h1></a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <div class="profil">Automobiliste</div>
+  </header>
+
+  <!-- Conteneur principal -->
+  <div class="conteneur">
+
+    <!-- Menu latéral gauche -->
+    <div class="menu-gauche" id="menu">
+        <a href=""><button class="btn">🚨 Liste de demandes d'assistances</button></a>
+        <button class="btn">🚨 Demander une assistance</button>
+        <button class="btn">📍 Localiser les stations</button>
+        <button class="btn">🚘 Gérer mes véhicules</button>
+        <button class="btn">⚙️ Paramètres</button>
+    </div>
+
+    <!-- Zone principale -->
+    <div class="zone-principale">
+      <!-- Cartes -->
+      <div class="cartes">
+        <div class="carte">
+          <p>Assistances totales</p>
+          <h2>12</h2>
+        </div>
+        <div class="carte">
+          <p>Véhicules enregistrés</p>
+          <h2>3</h2>
+        </div>
+        <div class="carte">
+          <p>Note moyenne</p>
+          <h2>4.8 ⭐</h2>
+        </div>
+      </div>
+
+      <!-- Historique -->
+      <div class="historique">
+        <h3>Historique des assistances</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type de panne</th>
+              <th>Station</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>03/09/2024</td>
+              <td>Pneu crevé</td>
+              <td>Station Texaco Aéroport</td>
+              <td><span class="statut-termine">Terminé</span></td>
+            </tr>
+            <tr>
+              <td>15/08/2024</td>
+              <td>Batterie déchargée</td>
+              <td>Station Total Centre-ville</td>
+              <td><span class="statut-termine">Terminé</span></td>
+            </tr>
+            <tr>
+              <td>01/09/2024</td>
+              <td>Problème moteur</td>
+              <td>Garage Renault Ouest</td>
+              <td><span class="statut-encours">En cours</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="Assist-auto-dashboard-automobiliste.js"></script>
+</body>
+</html>

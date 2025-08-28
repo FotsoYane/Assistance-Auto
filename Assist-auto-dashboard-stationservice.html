@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Station-Service</title>
+<link rel="stylesheet" href="Assist-auto-dashboard-station-service.css">
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>Dashboard Station-Service</header>
+
+<div class="container">
+    <!-- Sidebar -->
+    <nav>
+        <button onclick="showSection('welcome')">Tableau de bord</button>
+        <button onclick="showSection('gestion')">Gérer les demandes</button>
+        <button onclick="showSection('affectation')">Affecter un mécanicien</button>
+        <button onclick="deconnexion()">Déconnexion</button>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+        <!-- Bienvenue / Tableau de bord -->
+        <div id="welcome" class="section active">
+            <h2>BIENVENUE, VOUS ÊTES CONNECTÉ SUR VOTRE PAGE</h2>
+            <canvas id="dashboardChart" height="250"></canvas>
+        </div>
+
+        <!-- Gestion demandes -->
+        <div id="gestion" class="section">
+            <h2>Gérer les demandes</h2>
+            <button class="btn" onclick="showDemandeList('consulter')">Consulter demandes d'assistance</button>
+            <div id="list-consulter" style="display:none; margin-top: 20px;">
+                <h3>Liste des demandes</h3>
+                <div class="demande" onclick="showDemandeDetail(1)">Demande #1 - Voiture en panne moteur</div>
+                <div class="demande" onclick="showDemandeDetail(2)">Demande #2 - Problème de batterie</div>
+                <div class="demande" onclick="showDemandeDetail(3)">Demande #3 - Pneu crevé</div>
+            </div>
+            <div id="demande-detail" style="display:none; margin-top: 20px;">
+                <h3>Détail de la demande</h3>
+                <p id="detail-text"></p>
+                <button class="btn" onclick="backToList('consulter')">Retour à la liste</button>
+            </div>
+        </div>
+
+        <!-- Affectation mécanicien -->
+        <div id="affectation" class="section">
+            <h2>Affecter un mécanicien</h2>
+            <div id="list-affecter">
+                <h3>Liste des demandes</h3>
+                <div class="demande" onclick="selectDemande(1)">Demande #1 - Voiture en panne moteur</div>
+                <div class="demande" onclick="selectDemande(2)">Demande #2 - Problème de batterie</div>
+                <div class="demande" onclick="selectDemande(3)">Demande #3 - Pneu crevé</div>
+            </div>
+            <div id="form-affectation" style="display:none; margin-top: 20px;">
+                <h3>Affecter un mécanicien</h3>
+                <p id="demande-selected"></p>
+                <label for="nom-meca">Nom du mécanicien :</label>
+                <input type="text" id="nom-meca" placeholder="Nom du mécanicien">
+                <label for="infos-panne">Informations sur la panne :</label>
+                <input type="text" id="infos-panne" placeholder="Ex: moteur, batterie, pneu...">
+                <button class="btn" onclick="affecterMecanicien()">Affecter un mécanicien</button>
+                <p class="message" id="confirmation" style="display:none;">Demande prise en compte !</p>
+            </div>
+        </div>
+
+        <!-- Page déconnexion -->
+        <div id="deconnexion" class="section">
+            <h2>Vous êtes déconnecté</h2>
+            <p>Merci d'avoir utilisé le dashboard Station-Service.</p>
+        </div>
+    </main>
+</div>
+
+<script src="Assist-auto-dashboard-stationservice.js"></script>
+</body>
+</html>
