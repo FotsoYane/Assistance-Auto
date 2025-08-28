@@ -97,7 +97,7 @@
   <!--ABOUT (texte + visuel + badges)-->
   <section class="about">
   <div class="about-text">
-    <h5>À PROPOS</h5>
+    <h5>À PROPOS DE NOUS</h5>
     <h2>Nous offrons une assistance automobile d'exception.</h2>
     <p>
       De l'intervention express à la maintenance préventive, AssistAuto regroupe 
